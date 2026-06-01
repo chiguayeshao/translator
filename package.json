@@ -1,0 +1,14 @@
+{
+  "name": "translator",
+  "private": true,
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "pnpm --filter @translator/extension dev",
+    "build": "pnpm --filter @translator/extension build",
+    "build:edge": "pnpm --filter @translator/extension exec wxt build -b edge",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
+  },
+  "packageManager": "pnpm@10.28.0"
+}

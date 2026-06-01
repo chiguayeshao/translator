@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>轻量翻译 · 设置</title>
+  <link rel="stylesheet" href="./styles/options.css" />
+</head>
+<body>
+  <div class="shell">
+    <h1 class="page-title">设置</h1>
+
+    <fieldset class="card">
+      <legend>通用</legend>
+      <div class="field">
+        <label for="cacheTtlDays">翻译缓存（天）</label>
+        <input id="cacheTtlDays" type="number" min="1" max="90" />
+      </div>
+      <div class="field">
+        <label for="blockedDomains">域名黑名单（每行一个）</label>
+        <textarea id="blockedDomains" placeholder="mail.google.com"></textarea>
+        <p class="hint">列入后该站点不会触发翻译。</p>
+      </div>
+    </fieldset>
+
+    <fieldset class="card">
+      <legend>Microsoft Translator</legend>
+      <div class="field">
+        <label for="microsoftKey">API Key</label>
+        <input id="microsoftKey" type="password" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="microsoftRegion">区域</label>
+        <select id="microsoftRegion">
+          <option value="global">Global</option>
+          <option value="china">China</option>
+          <option value="eastasia">East Asia</option>
+        </select>
+      </div>
+    </fieldset>
+
+    <fieldset class="card">
+      <legend>LLM（OpenAI 兼容）</legend>
+      <div class="field">
+        <label for="llmBaseUrl">Base URL</label>
+        <input id="llmBaseUrl" placeholder="https://api.openai.com/v1" />
+      </div>
+      <div class="field">
+        <label for="llmApiKey">API Key</label>
+        <input id="llmApiKey" type="password" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="llmModel">Model</label>
+        <input id="llmModel" placeholder="gpt-4o-mini" />
+      </div>
+    </fieldset>
+
+    <fieldset class="card">
+      <legend>显示</legend>
+      <div class="switch-row">
+        <span>仅显示译文</span>
+        <label class="switch">
+          <input type="checkbox" id="showOnlyTranslation" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="card">
+      <legend>数据</legend>
+      <div class="actions">
+        <button type="button" class="btn-secondary" id="exportSettings">导出设置</button>
+        <button type="button" class="btn-secondary" id="importSettings">导入设置</button>
+      </div>
+      <p class="hint">导出默认不包含 API Key。</p>
+    </fieldset>
+
+    <p class="status" id="status"></p>
+  </div>
+  <script type="module" src="./options/main.ts"></script>
+</body>
+</html>

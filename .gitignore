@@ -1,0 +1,7 @@
+node_modules
+.pnpm-store
+.output
+dist
+.wxt
+*.zip
+.DS_Store

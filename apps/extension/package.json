@@ -1,0 +1,21 @@
+{
+  "name": "@translator/extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@translator/core": "workspace:*",
+    "@translator/entitlements": "workspace:*",
+    "@translator/providers": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.320",
+    "typescript": "^5.8.2",
+    "wxt": "^0.20.0"
+  }
+}
